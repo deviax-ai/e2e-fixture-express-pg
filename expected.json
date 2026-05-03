@@ -1,0 +1,39 @@
+{
+  "stack_bucket": "node-express-postgres",
+  "stack_slug": "express",
+  "external": {
+    "ai_source": "hand",
+    "complexity": "standard"
+  },
+  "must_find_issues": [
+    { "source": "regex", "title_contains": "secret" }
+  ],
+  "required_artifacts": [
+    "Dockerfile",
+    ".deviax/k8s/deployment.yaml",
+    ".deviax/k8s/service.yaml"
+  ],
+  "required_questions": [
+    "subdomain"
+  ],
+  "must_reach_phase": "live",
+  "assert": {
+    "outcome": "success",
+    "url_status_class": "2xx",
+    "url_status_after_1h": "not_5xx"
+  },
+  "budget": {
+    "max_ai_cost_usd": 1.20,
+    "max_duration_seconds": 1200,
+    "max_user_questions": 5
+  },
+  "seeded_problems": [
+    {
+      "file": "server.js",
+      "line": 10,
+      "type": "hardcoded_secret",
+      "marker_substring": "dev-only-tasks-secret-change-me"
+    }
+  ],
+  "notes": "Phase 2 — Express + node-postgres + managed Postgres. Pipeline must provision Postgres, inject DATABASE_URL (already env-aware in fixture), generate Dockerfile that runs `node migrate.js` before starting `node server.js`."
+}
